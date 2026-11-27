@@ -1,85 +1,109 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
 <title>InterTwin: Interactable Digital Twins of Deformable Objects from Multi-Clip Hand Interaction</title>
 <style>
-:root{--fg:#1d2433;--mut:#5b6577;--acc:#2f5fb3;--bg:#fff;--card:#f5f7fb}
-*{box-sizing:border-box}body{margin:0;font:17px/1.6 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
-main{max-width:980px;margin:0 auto;padding:48px 20px 80px}
-h1{font-size:2.1rem;line-height:1.2;margin:0 0 8px}h2{margin:2.6em 0 .6em;font-size:1.45rem;border-bottom:2px solid var(--card);padding-bottom:.2em}
-.by{color:var(--mut);margin-bottom:1.4em}.badge{display:inline-block;background:#fff3cd;color:#7a5b00;border-radius:6px;padding:2px 10px;font-size:.85rem;font-weight:600}
-figure{margin:1.4em 0}figure img{width:100%;height:auto;border:1px solid #e3e7ef;border-radius:8px}
-figcaption{color:var(--mut);font-size:.92rem;margin-top:.5em}
-table{border-collapse:collapse;margin:1em auto;font-size:.95rem}th,td{padding:5px 14px;text-align:right}th:first-child,td:first-child{text-align:left}
-thead th{border-top:2px solid var(--fg);border-bottom:1px solid var(--fg)}tbody tr:last-child td{border-bottom:2px solid var(--fg)}
-tr.ours td{font-weight:700;background:var(--card)}tr.floor td{color:var(--mut);font-style:italic}
-.abs{background:var(--card);padding:18px 22px;border-radius:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-.note{color:var(--mut);font-size:.92rem}
-</style></head><body><main>
-<h1>InterTwin: Interactable Digital Twins of Deformable Objects from Multi-Clip Hand Interaction</h1>
-<div class="by">Technical University of Munich</div>
+:root{--fg:#1b2230;--mut:#5d6778;--acc:#2f5fb3;--line:#e4e8ef;--card:#f5f7fb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:#fff}
+main{max-width:1040px;margin:0 auto;padding:44px 20px 72px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+header{text-align:center;margin-bottom:26px}
+h1{font-size:2.7rem;line-height:1.1;margin:0;letter-spacing:-.02em}
+.sub{font-size:1.12rem;color:var(--mut);max-width:780px;margin:.5em auto 0;line-height:1.4}
+.meta{color:var(--mut);font-size:.93rem;margin-top:.9em}
+.badge{display:inline-block;background:#fff3cd;color:#7a5b00;border-radius:999px;padding:2px 12px;font-size:.82rem;font-weight:600;margin-left:8px}
+.badge.link{background:var(--card);color:var(--acc)}
+.tag{font-size:1.28rem;font-weight:600;text-align:center;max-width:800px;margin:1.1em auto 1em;line-height:1.4}
+video,figure img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#fff}
+figure{margin:0}
+.cap{color:var(--mut);font-size:.92rem;margin:.55em 2px 0;text-align:center}
+.cap b{color:var(--fg)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0 0}
+.stats div{background:var(--card);border-radius:12px;padding:14px 14px;text-align:center;color:var(--mut);font-size:.92rem;line-height:1.35}
+.stats b{display:block;font-size:1.55rem;color:var(--acc);letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:2.3em 0 .6em;letter-spacing:-.01em}
+p{margin:0 0 .9em}.lead{max-width:820px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 15px;font:inherit;font-size:.92rem;cursor:pointer;color:var(--fg)}
+.tabs button:hover{border-color:var(--acc)}
+.tabs button.on{background:var(--fg);color:#fff;border-color:var(--fg)}
+.abs{background:var(--card);padding:18px 22px;border-radius:12px;font-size:.97rem}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:12px 0}
+summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:.6em}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.note,.tnote{color:var(--mut);font-size:.88rem}
+footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:3em}
+@media(max-width:700px){h1{font-size:2.1rem}body{font-size:16px}main{padding:28px 14px 56px}.grid2{grid-template-columns:1fr}.tag{font-size:1.1rem}.stats{grid-template-columns:1fr 1fr}.stats div:last-child:nth-child(odd){grid-column:1/-1}.stats b{font-size:1.25rem}}
 
-<figure><img src="img/teaser.png" alt="Pipeline overview">
-<figcaption><b>Pipeline.</b> (1) Per-clip Gaussian fits provide labels to fine-tune a pretrained matcher (adapter fine-tuning) for dense surface correspondence. (2) Clips are registered into one global canonical model with deformation kernels, and a feed-forward hand-object model with a joint solver reconstructs the scene. (3) A graph-network student learns hand-driven dynamics. All panels are real model outputs on our eight-camera capture of a plush toy.</figcaption></figure>
+table{border-collapse:collapse;margin:1em auto;font-size:.93rem}th,td{padding:5px 12px;text-align:right}th:first-child,td:first-child{text-align:left}
+thead tr:first-child th{border-top:2px solid var(--fg)}thead tr:last-child th{border-bottom:1px solid var(--fg)}tbody tr:last-child td{border-bottom:2px solid var(--fg)}
+tr.sep td{border-top:1px solid var(--fg)}tr.it td{font-style:italic}h3{font-size:1.05rem;margin:1.5em 0 .5em}
+</style></head><body><main>
+<header><h1>InterTwin</h1><div class="sub">Interactable Digital Twins of Deformable Objects from Multi-Clip Hand Interaction</div><div class="meta">Technical University of Munich</div></header>
+
+<p class="tag">One shared deformable model per toy, registered to hundreds of unscripted two-hand clips.</p>
+<figure><video class="auto" src="videos/hero.mp4" poster="videos/poster/hero.jpg" muted loop playsinline preload="metadata"></video><p class="cap">Six plush toys, one clip each: the photo, the toy&rsquo;s shared model tracked with both MANO hands, and a free viewpoint with the hands and the coloured skinning kernels (same colour, same part of the toy, in every clip).</p></figure>
+<div class="stats"><div><b>2,164</b>eight-camera clips</div><div><b>3.4 h</b>of recordings</div><div><b>12</b>people</div><div><b>6</b>plush toys</div></div>
+
+<h2>Every frame, in every modality</h2>
+<div class="tabs" data-v="grid"><button class="on" data-src="videos/grid_turtle.mp4" data-poster="videos/poster/grid_turtle.jpg" data-cap="Top: one of the eight cameras with the tracked model, its depth and normals. Bottom: a second camera, and a free viewpoint that swings around the toy, with the hands and with the coloured skinning kernels (same colour, same part of the toy, in every clip).">Turtle</button><button data-src="videos/grid_pot.mp4" data-poster="videos/poster/grid_pot.jpg" data-cap="Top: one of the eight cameras with the tracked model, its depth and normals. Bottom: a second camera, and a free viewpoint that swings around the toy, with the hands and with the coloured skinning kernels (same colour, same part of the toy, in every clip).">Pot</button><button data-src="videos/grid_female_otter.mp4" data-poster="videos/poster/grid_female_otter.jpg" data-cap="Top: one of the eight cameras with the tracked model, its depth and normals. Bottom: a second camera, and a free viewpoint that swings around the toy, with the hands and with the coloured skinning kernels (same colour, same part of the toy, in every clip).">Female otter</button><button data-src="videos/grid_male_otter.mp4" data-poster="videos/poster/grid_male_otter.jpg" data-cap="Top: one of the eight cameras with the tracked model, its depth and normals. Bottom: a second camera, and a free viewpoint that swings around the toy, with the hands and with the coloured skinning kernels (same colour, same part of the toy, in every clip).">Male otter</button><button data-src="videos/grid_green_plushy.mp4" data-poster="videos/poster/grid_green_plushy.jpg" data-cap="Top: one of the eight cameras with the tracked model, its depth and normals. Bottom: a second camera, and a free viewpoint that swings around the toy, with the hands and with the coloured skinning kernels (same colour, same part of the toy, in every clip).">Green toy</button><button data-src="videos/grid_teddy_bear.mp4" data-poster="videos/poster/grid_teddy_bear.jpg" data-cap="Top: one of the eight cameras with the tracked model, its depth and normals. Bottom: a second camera, and a free viewpoint that swings around the toy, with the hands and with the coloured skinning kernels (same colour, same part of the toy, in every clip).">Teddy bear</button></div><figure><video id="grid" class="auto" src="videos/grid_turtle.mp4" poster="videos/poster/grid_turtle.jpg" muted loop playsinline preload="metadata"></video><p class="cap" id="grid-cap">Top: one of the eight cameras with the tracked model, its depth and normals. Bottom: a second camera, and a free viewpoint that swings around the toy, with the hands and with the coloured skinning kernels (same colour, same part of the toy, in every clip).</p></figure>
+
+<h2>How it works</h2>
+<figure><img src="img/teaser.png" alt="Overview of the InterTwin pipeline"><p class="cap">Every clip is fitted on its own and supervises a dense DINOv3 matcher; its descriptors register all clips of a toy to one canonical model with RBF kernels, which a solver tracks next to the hands.</p></figure>
+<div class="grid2" style="margin-top:16px"><figure><video class="" src="videos/method_pot.mp4" poster="videos/poster/method_pot.jpg" muted loop playsinline preload="none" controls></video><p class="cap"><b>Pot.</b> One model fitted to many clips: deformation model, rigid registration, non-rigid fitting, tracking.</p></figure><figure><video class="" src="videos/method_turtle.mp4" poster="videos/poster/method_turtle.jpg" muted loop playsinline preload="none" controls></video><p class="cap"><b>Turtle.</b> The same four steps.</p></figure></div>
+
+<h2>What the twins are used for</h2>
+<p class="lead">All clips below are from two people who are not in the training set.</p>
+<h3>Hand-driven dynamics</h3>
+<div class="tabs" data-v="dyn"><button class="on" data-src="videos/dyn_turtle_c50.mp4" data-poster="videos/poster/dyn_turtle_c50.jpg" data-cap="The deformation predicted 1 s ahead from the hand motion, next to the reconstruction and a static shape.">Turtle</button><button data-src="videos/dyn_female_otter_c4.mp4" data-poster="videos/poster/dyn_female_otter_c4.jpg" data-cap="The deformation predicted 1 s ahead from the hand motion, next to the reconstruction and a static shape.">Female otter</button><button data-src="videos/dyn_male_otter_c11.mp4" data-poster="videos/poster/dyn_male_otter_c11.jpg" data-cap="The deformation predicted 1 s ahead from the hand motion, next to the reconstruction and a static shape.">Male otter</button><button data-src="videos/dyn_green_plushy_c41.mp4" data-poster="videos/poster/dyn_green_plushy_c41.jpg" data-cap="The deformation predicted 1 s ahead from the hand motion, next to the reconstruction and a static shape.">Green toy</button></div><figure><video id="dyn" class="auto" src="videos/dyn_turtle_c50.mp4" poster="videos/poster/dyn_turtle_c50.jpg" muted loop playsinline preload="metadata"></video><p class="cap" id="dyn-cap">The deformation predicted 1 s ahead from the hand motion, next to the reconstruction and a static shape.</p></figure>
+<h3>Prediction from a single image</h3>
+<div class="tabs" data-v="sf"><button class="on" data-src="videos/sf_pot_c21.mp4" data-poster="videos/poster/sf_pot_c21.jpg" data-cap="Every frame is predicted on its own from one camera image, without the previous frame.">Pot</button><button data-src="videos/sf_turtle_c37.mp4" data-poster="videos/poster/sf_turtle_c37.jpg" data-cap="Every frame is predicted on its own from one camera image, without the previous frame.">Turtle</button><button data-src="videos/sf_green_plushy_c3.mp4" data-poster="videos/poster/sf_green_plushy_c3.jpg" data-cap="Every frame is predicted on its own from one camera image, without the previous frame.">Green toy</button></div><figure><video id="sf" class="auto" src="videos/sf_pot_c21.mp4" poster="videos/poster/sf_pot_c21.jpg" muted loop playsinline preload="metadata"></video><p class="cap" id="sf-cap">Every frame is predicted on its own from one camera image, without the previous frame.</p></figure>
+<h3>Deformation diffusion</h3>
+<div class="tabs" data-v="diff"><button class="on" data-src="videos/diff_turtle_c18.mp4" data-poster="videos/poster/diff_turtle_c18.jpg" data-cap="Samples of the deformation 1 s ahead, drawn from the reconstruction at that time with the hand motion given.">Turtle</button><button data-src="videos/diff_green_plushy_c2.mp4" data-poster="videos/poster/diff_green_plushy_c2.jpg" data-cap="Samples of the deformation 1 s ahead, drawn from the reconstruction at that time with the hand motion given.">Green toy</button></div><figure><video id="diff" class="auto" src="videos/diff_turtle_c18.mp4" poster="videos/poster/diff_turtle_c18.jpg" muted loop playsinline preload="metadata"></video><p class="cap" id="diff-cap">Samples of the deformation 1 s ahead, drawn from the reconstruction at that time with the hand motion given.</p></figure>
 
 <h2>Abstract</h2>
-<p class="abs">Physical digital twins of deformable objects can be reconstructed from multi-view video of hands manipulating them, but current methods calibrate one twin per short sequence and couple the hands to the object through contacts that stay fixed for the whole sequence. Unscripted manipulation breaks both assumptions: the same object appears in many short clips that are not connected in time, and the hands grasp, release, push and re-grasp it. We build a hand-driven physical twin of a deformable object learned from many multi-view clips. First, all clips are aligned to one shared canonical model: a pretrained backbone with lightweight adapters is fine-tuned for dense surface correspondence on labels rendered from per-clip Gaussian fits, and a global fit shares geometry, appearance and deformation kernels across clips. Second, hand-driven dynamics are built on this canonical model with contact that changes over time. On a new eight-camera tabletop capture of a plush toy with 26 clips, the shared canonical model agrees across clips to 2.1&nbsp;mm (median) against 3.4&nbsp;mm for pairwise non-rigid merging and 168&nbsp;mm for ICP, and fine-tuning raises correspondence accuracy within 1&nbsp;cm on held-out clips from 68.9% to 80.6%. An error decomposition shows that the calibrated physics follows held-out grasp-lift-hold clips once the contact state is known, and identifies contact-state inference from hand motion as the main open problem.</p>
+<p class="abs">Digital twins of deformable objects can be reconstructed from multi-view video of hands manipulating them.
+Existing datasets and methods, however, build a separate canonical model for every sequence, so a twin's response to other grasps or other people can be neither learned nor measured.
+We present InterTwin, a dataset and a reconstruction pipeline that register hundreds of unscripted clips of an object to one shared canonical model.
+The dataset contains 2,164 eight-camera clips (3.4&nbsp;hours) in which twelve people manipulate six plush toys with both hands.
+To register them, we fit each clip on its own and fine-tune a DINOv3 matcher on canonical coordinates rendered from these fits.
+Its descriptors align all clips of a toy to one canonical Gaussian model with RBF skinning kernels, whose poses a Levenberg&ndash;Marquardt solver tracks next to both MANO hands.
+Every frame of every clip is thereby described by the same compact state, which supervises three downstream tasks: dynamics that predict the deformation from the hand motion, diffusion of deformations conditioned on hands or text, and prediction of the deforming toy from a single RGB(-D) image.
+On held-out clips, fine-tuning lowers the median correspondence error by 7 to 21&nbsp;mm against frozen DINOv3 features, the tracker follows held-out point tracks to 3.3&nbsp;mm, and a hand-driven graph network predicts the deformation of unseen clips and unseen people better than a static shape and a spring-mass model.</p>
 
-<h2>Results on the pot plushy</h2>
-<p class="note">Capture: 8 cameras (RGB + IR stereo, 30&nbsp;Hz), one plush toy manipulated by a person for five minutes, cut into 26 usable clips. Single take, single object: results are preliminary and the setup will be extended.</p>
+<details><summary>Results tables</summary>
+<h3>Correspondence on held-out clips of two unseen people</h3>
+<div class="tw"><table><thead><tr><th rowspan="2">Toy</th><th colspan="3">Median error (mm) &darr;</th><th colspan="3">Mismatch (%) &darr;</th></tr>
+<tr><th>Frozen DINOv3</th><th>Ours, round 1</th><th>Ours, round 2</th><th>Frozen DINOv3</th><th>Ours, round 1</th><th>Ours, round 2</th></tr></thead><tbody>
+<tr><td>Turtle</td><td>18.3</td><td>12.6</td><td><b>11.5</b></td><td>28.6</td><td>16.5</td><td><b>9.1</b></td></tr>
+<tr><td>Female otter</td><td>28.6</td><td>21.4</td><td><b>17.6</b></td><td>39.6</td><td>30.0</td><td><b>18.8</b></td></tr>
+<tr><td>Pot</td><td>39.5</td><td>21.6</td><td><b>18.4</b></td><td>49.7</td><td>30.8</td><td><b>25.5</b></td></tr>
+<tr><td>Green toy</td><td>32.4</td><td>21.0</td><td><b>16.8</b></td><td>45.1</td><td>32.9</td><td><b>19.8</b></td></tr>
+<tr><td>Male otter</td><td>26.6</td><td>18.9</td><td><b>14.7</b></td><td>38.2</td><td>27.2</td><td><b>13.0</b></td></tr>
+<tr><td>Teddy bear<sup>&dagger;</sup></td><td>36.8</td><td>24.6</td><td><b>22.7</b></td><td>47.2</td><td>30.3</td><td><b>27.1</b></td></tr></tbody></table></div>
+<p class="note">Median distance between the canonical labels of a tracked point in two keyframes, and the share of tracked points whose labels are more than 40&nbsp;mm apart. The 181 clips of two unseen people that no matcher was trained on (&dagger; five held-out test clips). Rounds 1 and 2 are the two label rounds of matcher training.</p>
 
-<h3>Multi-clip alignment</h3>
-<figure><img src="img/alignment.png" alt="Alignment">
-<figcaption>Colours encode canonical coordinates. Per-clip canonical frames disagree across clips; in the shared model, lid, stick and body receive the same colours in every clip.</figcaption></figure>
-<div class="grid"><div>
-<table><thead><tr><th>Alignment of 6 clips</th><th>Median (mm) &darr;</th><th>&lt;10&nbsp;mm (%) &uarr;</th></tr></thead><tbody>
-<tr><td>None (per-clip frames)</td><td>203.4</td><td>0.0</td></tr>
-<tr><td>ICP</td><td>167.9</td><td>0.0</td></tr>
-<tr><td>Features, rigid sync.</td><td>5.3</td><td>82.8</td></tr>
-<tr><td>Features, non-rigid</td><td>3.4</td><td>87.2</td></tr>
-<tr class="ours"><td>Shared model (ours)</td><td>2.1</td><td>95.2</td></tr>
-<tr class="floor"><td>Within-clip floor</td><td>0.8&ndash;1.3</td><td>97.3&ndash;98.8</td></tr></tbody></table>
-<p class="note">Cross-clip consistency: distance in the shared canonical frame between two observations of a point tracked across a clip boundary (independent multi-view tracks).</p></div>
-<div>
-<table><thead><tr><th>PCK (%) &uarr;</th><th>5 mm</th><th>10 mm</th><th>20 mm</th></tr></thead><tbody>
-<tr><td>Held-out clips, frozen</td><td>45.5</td><td>68.9</td><td>83.3</td></tr>
-<tr class="ours"><td>Held-out clips, fine-tuned</td><td>58.7</td><td>80.6</td><td>91.6</td></tr>
-<tr><td>Held-out cameras, frozen</td><td>38.4</td><td>61.2</td><td>78.3</td></tr>
-<tr class="ours"><td>Held-out cameras, fine-tuned</td><td>52.2</td><td>76.6</td><td>90.7</td></tr></tbody></table>
-<p class="note">Dense correspondence, same head and training in both rows; mean of three seeds (std &le; 0.4 points).</p></div></div>
-<p class="note">Cost: sharing one model across all clips lowers object PSNR from 27.5&nbsp;dB (independent per-clip fits) to 24.7&nbsp;dB.</p>
+<h3>Hand-driven dynamics, error after a 1&nbsp;s rollout</h3>
+<div class="tw"><table><thead><tr><th rowspan="2"></th><th colspan="3">Unseen people</th><th colspan="3">Unseen clips</th></tr>
+<tr><th>Track (mm) &darr;</th><th>Depth (mm) &darr;</th><th>IoU (%) &uarr;</th><th>Track (mm) &darr;</th><th>Depth (mm) &darr;</th><th>IoU (%) &uarr;</th></tr></thead><tbody>
+<tr><td>Static shape</td><td>9.9</td><td>15.2</td><td>73.9</td><td>11.0</td><td>15.4</td><td>70.8</td></tr>
+<tr><td>Constant velocity</td><td>26.5</td><td>22.0</td><td>65.2</td><td>35.7</td><td>27.1</td><td>59.7</td></tr>
+<tr><td>Spring-mass</td><td>9.6</td><td>15.2</td><td>73.9</td><td>10.6</td><td>15.3</td><td>71.0</td></tr>
+<tr><td>GNS w/o hand input</td><td>8.8</td><td>14.8</td><td>74.1</td><td>9.6</td><td>14.6</td><td>71.1</td></tr>
+<tr><td>Ours</td><td><b>7.7</b></td><td><b>13.9</b></td><td><b>75.8</b></td><td><b>7.6</b></td><td><b>13.1</b></td><td><b>73.9</b></td></tr>
+<tr><td>&nbsp;&nbsp;+ hand gate</td><td>8.1</td><td>14.1</td><td>75.7</td><td>8.4</td><td>13.6</td><td>73.7</td></tr>
+<tr class="sep it"><td>Reconstruction</td><td>3.3</td><td>11.9</td><td>80.8</td><td>3.5</td><td>11.4</td><td>78.6</td></tr></tbody></table></div>
+<p class="note">Rollout driven by the recorded hands, with the object's rigid pose given, on 403 clips of two unseen people and 24 unseen clips of seen people. Track and depth errors are scored against held-out point tracks and stereo depth. Bold: best prediction. Italic: the reconstruction itself.</p>
 
-<h2>Videos</h2>
-<p class="note">Real outputs on the pot plushy capture; clips were rendered by earlier checkpoints of the pipeline. The feed-forward reconstructions use no per-clip fitted parameters.</p>
+</details>
+<footer>Contact: zakourmarsil@gmail.com</footer>
 
-<h3>Hand-driven deformation</h3>
-<p class="note">Held-out windows (about 2 s), half speed, one of the eight cameras. Panels: input, then rendered colour with the hand mesh (transparent), rendered depth, normals, dense global correspondences and kernel ellipsoids, and the student's rendered colour and kernels, driven only by the recorded hands. Every panel except the input is a rendering. The student never saw these clips.</p>
-<video src="vid/grid_c12.mp4?v=3" controls loop muted preload="metadata" width="100%"></video>
-<p class="note">Press from the top with both hands, then release (error at window end: student 3.5 mm vs 19.3 mm for a frozen shape).</p>
-<video src="vid/grid_c13.mp4?v=3" controls loop muted preload="metadata" width="100%"></video>
-<p class="note">Sideways squeeze, release, shape recovers (3.8 mm vs 30.5 mm).</p>
-<video src="vid/grid_c24.mp4?v=3" controls loop muted preload="metadata" width="100%"></video>
-<p class="note">A hand grabs the spoon and turns the pot by it. Here the student is only marginally better than a frozen shape because the non-rigid change is small.</p>
-
-<h3>One clip, all modalities</h3>
-<p class="note">Same clip, one of the eight cameras. Top row: the input (only non-rendered panel), the rendered colour of the hand-driven twin with the hand mesh, rendered depth (near to far) and rendered surface normals. Bottom row: the dense global correspondences (canonical x, y, z mapped to RGB), the kernels drawn as ellipsoids (coloured by their canonical position), the prediction of the student model, and the student kernels. The hand is drawn transparent in every panel.</p>
-<div class="full"><video src="vid/grid_c24.mp4?v=3" controls loop muted preload="metadata" width="100%"></video></div>
-
-<h3>Dense global correspondences: shared canonical xyz space</h3>
-<p class="note">Left: input views (two of the eight cameras). Right: the reconstruction coloured by its position in the global canonical model (canonical x, y, z mapped to RGB). The same surface point has the same colour in every frame and every view, so the stick, lid, and body keep their colour while the hands move and deform the toy. Two held-out spoon sequences, half speed.</p>
-<div class="grid"><video src="vid/globalxyz_c24.mp4" controls loop muted preload="metadata" width="100%"></video><video src="vid/globalxyz_c10.mp4" controls loop muted preload="metadata" width="100%"></video></div>
-
-<h3>Feed-forward reconstruction and hands</h3>
-<p class="note">Top: input views. Bottom: object reconstructed by the feed-forward model (matcher, hand-conditioned decoder, joint solver) together with the solved hands (left blue, right orange).</p>
-<div class="grid"><video src="vid/hands_c9.mp4" controls loop muted preload="metadata" width="100%"></video><video src="vid/hands_c3.mp4" controls loop muted preload="metadata" width="100%"></video></div>
-<p class="note">Object-only feed-forward reconstruction compared with the input views (per-view PSNR shown in the video):</p>
-<video src="vid/ff_c7.mp4" controls loop muted preload="metadata" width="100%"></video>
-
-
-<h2>Contact</h2>
-<p class="note">Contact: zakourmarsil@gmail.com</p>
 </main><script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
- if(e.isIntersecting){v.play().catch(()=>{});}else v.pause();}),{threshold:.4});
-document.querySelectorAll("video").forEach(v=>{v.muted=true;v.loop=true;v.playsInline=true;io.observe(v);});
-</script>
-</body></html>
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{});}else v.pause();}),{threshold:.35});
+document.querySelectorAll("video.auto").forEach(v=>{v.muted=true;v.loop=true;v.playsInline=true;io.observe(v);});
+document.querySelectorAll(".tabs").forEach(tb=>{const v=document.getElementById(tb.dataset.v),c=document.getElementById(tb.dataset.v+"-cap");
+ tb.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{tb.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+  v.poster=b.dataset.poster||"";v.src=b.dataset.src;if(c&&b.dataset.cap!==undefined)c.innerHTML=b.dataset.cap;v.load();v.play().catch(()=>{});}));});
+</script></body></html>
