@@ -48,6 +48,9 @@ table.bt thead th{border-bottom:1px solid var(--fg);font-weight:650}table.bt tr.
 <figure><video class="auto" src="videos/shape_teaser.mp4" poster="videos/poster/shape_teaser.jpg" muted loop playsinline preload="metadata"></video><p class="cap"><b>The shape step</b>, InterHand2.6M test clip. Left: mean-shape fit, shape step and the final TrustFit hand, coloured by per-vertex error, above the ground truth. Right: the three hand shapes in a neutral pose against the ground-truth outline. MANO is affine in shape at fixed pose, so the solver updates shape in closed form.</p></figure>
 <div class="stats"><div><b>5 benchmarks</b>lower vertex error than every published multi-view method we compare with</div><div><b>0.5 to 2.9 mm</b>below the best published result on each</div><div><b>No retraining</b>to add an expert at inference</div></div>
 
+<h2>Overview video</h2>
+<figure><video src="videos/overview.mp4" poster="videos/poster/overview.jpg" controls playsinline preload="none"></video><p class="cap">A seven-minute narrated overview (with sound): the method stage by stage and the main results.</p></figure>
+
 <h2>Method overview</h2>
 <p class="lead">A learned module decides, for every joint and view, how much to trust each expert and returns fused keypoints with a precision. An analytic solver fits MANO to them, updates shape in closed form, and is guided by two learned linear factors for shape and finger pose.</p>
 <figure><video class="" src="videos/stage_walkthrough_Arctic.mp4" poster="videos/poster/stage_walkthrough_Arctic.jpg" muted loop playsinline preload="none" controls></video><p class="cap"><b>Pipeline walkthrough</b>, one ARCTIC test frame: experts, learned fusion, mean-shape fit, fusion rounds, shape step, finger-pose factor and the final hand, with the vertex error after each stage.</p></figure>
